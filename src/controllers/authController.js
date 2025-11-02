@@ -64,7 +64,7 @@ exports.login = async (req, res) => {
       {
         user_id: user.rows[0].user_id,
         email: user.rows[0].email,
-        role: user.rows[0].role,
+        // role: user.rows[0].role,
       },
       process.env.JWT_SECRET,
       { expiresIn: "2h" }
@@ -77,7 +77,7 @@ exports.login = async (req, res) => {
         id: user.rows[0].user_id,
         name: user.rows[0].name,
         email: user.rows[0].email,
-        role: user.rows[0].role,
+        // role: user.rows[0].role,
       },
     });
   } catch (err) {
@@ -85,3 +85,14 @@ exports.login = async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 };
+
+
+exports.getallusers = async (req,res) => {
+  try {
+    const result = await pool.query("SELECT * FROM users")
+    res.json(result.rows);
+
+  }catch (err) {
+    console.error("❌ Get All Users Error:", err);   
+  }
+}

@@ -11,7 +11,14 @@ app.use(bodyParser.json());
 
 // Routes
 const authRoutes = require("./routes/authRoutes");
-app.use("/api/auth", authRoutes);
+app.use("/auth", authRoutes);
+
+const eventRoutes = require("./routes/eventRoutes");
+app.use("/events", eventRoutes);
+
+const bookingRoutes = require("./routes/bookingRoutes");
+app.use("/bookings", bookingRoutes);
+
 
 // Test route
 app.get("/api/health", (req, res) => {
